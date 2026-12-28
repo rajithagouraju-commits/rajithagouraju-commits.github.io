@@ -298,13 +298,50 @@ section {
     transform: translateY(-5px);
     border-color: var(--teal);
     box-shadow: var(--card-shadow);
-}/* 07. ABOUT */
+}
+/* 07. ABOUT */
+<!-- ABOUT SECTION -->
+<section class="section about-section" id="about">
 
-<div class="about-text">
-    <p>
-        My professional journey combines a clinical foundation in dentistry with experience in hospital operations and healthcare analytics. After completing my Bachelor of Dental Surgery in 2024, I gained experience in inpatient operations at AIG Hospitals, Hyderabad, where I worked across patient coordination, admission workflows, documentation and operational processes. I am currently pursuing an MBA in Healthcare Analytics at IIHMR University, Jaipur, to strengthen my understanding of healthcare systems, data-driven decision-making and management. My interests include healthcare strategy, business analysis, project management, digital transformation, health systems research and the application of analytics to healthcare decision-making.
-    </p>
-</div>
+    <div class="section-heading">
+        <span class="section-label">PROFILE</span>
+        <h2>About Me</h2>
+    </div>
+
+    <div class="about-content">
+        <div class="about-text">
+
+            <p>
+                I am a clinically trained healthcare professional with a Bachelor
+                of Dental Surgery and professional experience in hospital
+                operations, currently pursuing an MBA in Healthcare Analytics
+                at IIHMR University, Jaipur. My academic and professional
+                journey has provided exposure to clinical practice, healthcare
+                delivery processes, organisational operations and analytical
+                approaches to healthcare management. I have also explored
+                healthcare market research and regulatory landscapes, further
+                developing my interest in evidence-based decision-making
+                within the healthcare sector.
+            </p>
+
+            <p>
+                My academic interests lie in healthcare systems research,
+                health informatics, digital health transformation and the
+                application of analytics to healthcare management and policy.
+                I am particularly interested in understanding how data,
+                technology and organisational strategies can strengthen
+                healthcare delivery, improve operational efficiency and
+                support informed policy decisions. My research engagement
+                includes a comparative policy analysis of interoperability
+                and artificial intelligence readiness in the Indian
+                healthcare system, presented at AHEAD'26 at IIT Roorkee.
+            </p>
+
+        </div>
+    </div>
+
+</section>
+
 /* 08. EXPERIENCE */
 
 .experience-section {
