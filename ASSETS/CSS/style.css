@@ -302,6 +302,9 @@ section {
 
 /* 07. ABOUT */
 
+
+/* 07. ABOUT */
+
 .about-section {
     border-top: 1px solid var(--border);
 }
@@ -312,10 +315,15 @@ section {
 
 .about-text p {
     color: var(--muted);
-    font-size: 16px;
-    line-height: 1.95;
-    margin-bottom: 20px;
+    font-size: 15px;
+    line-height: 1.75;
+    margin-bottom: 12px;
 }
+
+.about-text p:last-child {
+    margin-bottom: 0;
+}
+
 
 /* 08. EXPERIENCE */
 
