@@ -305,6 +305,8 @@ section {
 
 /* 07. ABOUT */
 
+/* 07. ABOUT */
+
 .about-section {
     border-top: 1px solid var(--border);
 }
@@ -313,11 +315,17 @@ section {
     max-width: 850px;
 }
 
+.about-text {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
 .about-text p {
     color: var(--muted);
     font-size: 15px;
-    line-height: 1.75;
-    margin-bottom: 12px;
+    line-height: 1.6;
+    margin: 0;
 }
 
 .about-text p:last-child {
