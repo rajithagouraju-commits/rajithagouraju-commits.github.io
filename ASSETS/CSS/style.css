@@ -298,41 +298,13 @@ section {
     transform: translateY(-5px);
     border-color: var(--teal);
     box-shadow: var(--card-shadow);
-}
+}/* 07. ABOUT */
 
-/* 07. ABOUT */
-
-
-/* 07. ABOUT */
-
-/* 07. ABOUT */
-
-.about-section {
-    border-top: 1px solid var(--border);
-}
-
-.about-content {
-    max-width: 850px;
-}
-
-.about-text {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.about-text p {
-    color: var(--muted);
-    font-size: 15px;
-    line-height: 1.6;
-    margin: 0;
-}
-
-.about-text p:last-child {
-    margin-bottom: 0;
-}
-
-
+<div class="about-text">
+    <p>
+        My professional journey combines a clinical foundation in dentistry with experience in hospital operations and healthcare analytics. After completing my Bachelor of Dental Surgery in 2024, I gained experience in inpatient operations at AIG Hospitals, Hyderabad, where I worked across patient coordination, admission workflows, documentation and operational processes. I am currently pursuing an MBA in Healthcare Analytics at IIHMR University, Jaipur, to strengthen my understanding of healthcare systems, data-driven decision-making and management. My interests include healthcare strategy, business analysis, project management, digital transformation, health systems research and the application of analytics to healthcare decision-making.
+    </p>
+</div>
 /* 08. EXPERIENCE */
 
 .experience-section {
