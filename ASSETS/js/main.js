@@ -1,3 +1,4 @@
+
 /* =====================================================
    DR. RAJITHA GOURAJU
    PORTFOLIO INTERACTIONS
@@ -6,7 +7,9 @@
 document.addEventListener("DOMContentLoaded", function () {
 
 
-    /* MOBILE NAVIGATION */
+    /* =====================================================
+       01. MOBILE NAVIGATION
+    ===================================================== */
 
     const navToggle = document.getElementById("nav-toggle");
     const navMenu = document.getElementById("nav-menu");
@@ -14,12 +17,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     function closeNavigation() {
+
         if (!navMenu || !navToggle) return;
 
         navMenu.classList.remove("open");
 
         navToggle.setAttribute("aria-expanded", "false");
         navToggle.setAttribute("aria-label", "Open navigation");
+
     }
 
 
@@ -41,9 +46,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         navLinks.forEach(function (link) {
 
-            link.addEventListener("click", function () {
-                closeNavigation();
-            });
+            link.addEventListener("click", closeNavigation);
 
         });
 
@@ -62,7 +65,9 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    /* ACTIVE NAVIGATION LINK */
+    /* =====================================================
+       02. ACTIVE NAVIGATION LINK
+    ===================================================== */
 
     const sections = document.querySelectorAll("main section[id]");
 
@@ -107,33 +112,54 @@ document.addEventListener("DOMContentLoaded", function () {
     updateActiveNavigation();
 
 
-    /* AUTOMATIC FOOTER YEAR */
+    /* =====================================================
+       03. AUTOMATIC FOOTER YEAR
+    ===================================================== */
 
     const yearElement = document.getElementById("current-year");
 
     if (yearElement) {
+
         yearElement.textContent = new Date().getFullYear();
+
     }
 
 
-    /*
-       PROJECT DETAILS
+    /* =====================================================
+       04. PROJECT DETAILS
+       Each project expands independently.
+       No other project is opened or closed.
+    ===================================================== */
 
-       Each HTML <details> element works independently.
-       Opening one project will NOT close another project.
-       No sibling-closing behaviour is added here.
-    */
+    const projectDetails = document.querySelectorAll(
+        ".project-card .project-details"
+    );
 
-    const projectDetails = document.querySelectorAll(".project-details");
 
     projectDetails.forEach(function (detail) {
 
         const summary = detail.querySelector("summary");
 
-        if (summary) {
-            summary.setAttribute("aria-label", "Explore project details");
-        }
+        if (!summary) return;
+
+        summary.setAttribute("aria-label", "Explore project details");
+
+        summary.setAttribute(
+            "aria-expanded",
+            detail.open ? "true" : "false"
+        );
+
+
+        detail.addEventListener("toggle", function () {
+
+            summary.setAttribute(
+                "aria-expanded",
+                detail.open ? "true" : "false"
+            );
+
+        });
 
     });
+
 
 });
