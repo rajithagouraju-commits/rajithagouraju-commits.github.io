@@ -595,8 +595,6 @@ main {
     gap: 24px;
 }
 
-/* Each card maintains its own height */
-
 .project-card {
     display: flex;
     flex-direction: column;
@@ -919,15 +917,18 @@ main {
 .education-list {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: stretch;
+    grid-auto-rows: 1fr;
     gap: 22px;
+    align-items: stretch;
 }
 
 .education-card {
     display: flex;
     flex-direction: column;
-    height: 100%;
+    align-self: stretch;
+    min-width: 0;
     min-height: 280px;
+    height: 100%;
     padding: 34px;
 
     background: var(--white);
@@ -1280,11 +1281,13 @@ summary:focus-visible {
 
     .education-list {
         grid-template-columns: 1fr;
+        grid-auto-rows: auto;
         align-items: stretch;
     }
 
     .education-card {
         min-height: 0;
+        height: auto;
     }
 
     .research-item,
