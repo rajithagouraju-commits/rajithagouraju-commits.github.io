@@ -1,4 +1,3 @@
-
 /* =====================================================
    DR. RAJITHA GOURAJU
    PORTFOLIO INTERACTIONS
@@ -6,11 +5,23 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    // MOBILE NAVIGATION
+
+    /* MOBILE NAVIGATION */
 
     const navToggle = document.getElementById("nav-toggle");
     const navMenu = document.getElementById("nav-menu");
     const navLinks = document.querySelectorAll(".nav-menu a");
+
+
+    function closeNavigation() {
+        if (!navMenu || !navToggle) return;
+
+        navMenu.classList.remove("open");
+
+        navToggle.setAttribute("aria-expanded", "false");
+        navToggle.setAttribute("aria-label", "Open navigation");
+    }
+
 
     if (navToggle && navMenu) {
 
@@ -18,7 +29,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const isOpen = navMenu.classList.toggle("open");
 
-            navToggle.setAttribute("aria-expanded", isOpen);
+            navToggle.setAttribute("aria-expanded", String(isOpen));
+
             navToggle.setAttribute(
                 "aria-label",
                 isOpen ? "Close navigation" : "Open navigation"
@@ -26,17 +38,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
         });
 
+
         navLinks.forEach(function (link) {
 
             link.addEventListener("click", function () {
-
-                navMenu.classList.remove("open");
-                navToggle.setAttribute("aria-expanded", "false");
-                navToggle.setAttribute("aria-label", "Open navigation");
-
+                closeNavigation();
             });
 
         });
+
 
         document.addEventListener("click", function (event) {
 
@@ -44,9 +54,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 !navMenu.contains(event.target) &&
                 !navToggle.contains(event.target)
             ) {
-                navMenu.classList.remove("open");
-                navToggle.setAttribute("aria-expanded", "false");
-                navToggle.setAttribute("aria-label", "Open navigation");
+                closeNavigation();
             }
 
         });
@@ -54,9 +62,10 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    // ACTIVE NAVIGATION LINK
+    /* ACTIVE NAVIGATION LINK */
 
     const sections = document.querySelectorAll("main section[id]");
+
 
     function updateActiveNavigation() {
 
@@ -76,6 +85,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         });
 
+
         navLinks.forEach(function (link) {
 
             link.classList.remove("active");
@@ -90,11 +100,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
+
     window.addEventListener("scroll", updateActiveNavigation);
+    window.addEventListener("resize", updateActiveNavigation);
+
     updateActiveNavigation();
 
 
-    // AUTOMATIC FOOTER YEAR
+    /* AUTOMATIC FOOTER YEAR */
 
     const yearElement = document.getElementById("current-year");
 
@@ -103,27 +116,23 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    // PROJECT DETAILS
+    /*
+       PROJECT DETAILS
+
+       Each HTML <details> element works independently.
+       Opening one project will NOT close another project.
+       No sibling-closing behaviour is added here.
+    */
 
     const projectDetails = document.querySelectorAll(".project-details");
 
     projectDetails.forEach(function (detail) {
 
-        detail.addEventListener("toggle", function () {
+        const summary = detail.querySelector("summary");
 
-            if (detail.open) {
-
-                projectDetails.forEach(function (otherDetail) {
-
-                    if (otherDetail !== detail) {
-                        otherDetail.open = false;
-                    }
-
-                });
-
-            }
-
-        });
+        if (summary) {
+            summary.setAttribute("aria-label", "Explore project details");
+        }
 
     });
 
