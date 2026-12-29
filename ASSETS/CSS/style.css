@@ -1137,3 +1137,46 @@ h4 {
         padding: 20px 17px;
     }
 }
+/* FINAL FIX — PROJECT DETAILS LABEL ALIGNMENT */
+
+.project-card .project-details summary {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    width: 100% !important;
+    min-height: 42px !important;
+    padding: 12px 0 0 !important;
+
+    writing-mode: horizontal-tb !important;
+    text-orientation: mixed !important;
+    transform: none !important;
+    rotate: none !important;
+
+    white-space: normal !important;
+    text-align: left !important;
+}
+
+.project-card .project-details summary span:first-child {
+    display: block !important;
+    flex: 1 1 auto !important;
+    writing-mode: horizontal-tb !important;
+    text-orientation: mixed !important;
+    transform: none !important;
+    rotate: none !important;
+    text-align: left !important;
+    line-height: 1.4 !important;
+}
+
+.project-card .project-details summary .details-icon {
+    display: flex !important;
+    flex: 0 0 24px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transform: none !important;
+    rotate: none !important;
+}
+
+.project-card .project-details[open] summary .details-icon {
+    transform: rotate(45deg) !important;
+}
