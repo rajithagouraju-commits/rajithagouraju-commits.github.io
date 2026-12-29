@@ -626,8 +626,6 @@ main {
     border-color: var(--teal);
 }
 
-/* Project category */
-
 .project-category {
     color: var(--teal-dark);
     font-family: var(--sans);
@@ -639,8 +637,6 @@ main {
     text-transform: uppercase;
 }
 
-/* Project title */
-
 .project-card h3 {
     color: var(--navy);
     max-width: 440px;
@@ -650,16 +646,12 @@ main {
     margin-bottom: 17px;
 }
 
-/* Project description */
-
 .project-card > p:not(.project-category):not(.project-status) {
     color: var(--muted);
     font-size: 13px;
     line-height: 1.9;
     margin-bottom: 20px;
 }
-
-/* Expandable details */
 
 .project-details {
     width: 100%;
@@ -711,8 +703,6 @@ main {
     border-color: var(--teal);
 }
 
-/* Expanded project content */
-
 .project-detail-content {
     width: 100%;
     padding: 21px;
@@ -757,8 +747,6 @@ main {
     color: var(--teal-dark);
 }
 
-/* Project status */
-
 .project-status {
     display: inline-block;
     color: var(--muted);
@@ -772,8 +760,6 @@ main {
     border-top: 1px solid var(--border);
     width: 100%;
 }
-
-/* Expand animation */
 
 @keyframes editorialReveal {
     from {
@@ -922,6 +908,7 @@ main {
 
 /* =========================================
    14. EDUCATION
+   EQUAL HEIGHT CARDS
 ========================================= */
 
 .education-section {
@@ -932,14 +919,21 @@ main {
 .education-list {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;
+    align-items: stretch;
     gap: 22px;
 }
 
 .education-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 280px;
     padding: 34px;
+
     background: var(--white);
     border: 1px solid var(--border);
+    box-sizing: border-box;
+
     transition:
         border-color 0.25s ease,
         box-shadow 0.25s ease;
@@ -1127,7 +1121,6 @@ summary:focus-visible {
     .project-card {
         padding: 28px;
     }
-
 }
 
 
@@ -1262,8 +1255,6 @@ summary:focus-visible {
         min-height: 95px;
     }
 
-    /* Independent project cards on mobile */
-
     .projects-grid {
         grid-template-columns: 1fr;
         align-items: start;
@@ -1289,6 +1280,11 @@ summary:focus-visible {
 
     .education-list {
         grid-template-columns: 1fr;
+        align-items: stretch;
+    }
+
+    .education-card {
+        min-height: 0;
     }
 
     .research-item,
@@ -1322,7 +1318,6 @@ summary:focus-visible {
         align-items: flex-start;
         gap: 12px;
     }
-
 }
 
 
@@ -1385,7 +1380,6 @@ summary:focus-visible {
     .contact-inner h2 {
         font-size: 33px;
     }
-
 }
 
 
