@@ -6,7 +6,6 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
-
     /* =====================================================
        01. MOBILE NAVIGATION
     ===================================================== */
@@ -14,7 +13,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const navToggle = document.getElementById("nav-toggle");
     const navMenu = document.getElementById("nav-menu");
     const navLinks = document.querySelectorAll(".nav-menu a");
-
 
     function closeNavigation() {
 
@@ -24,9 +22,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         navToggle.setAttribute("aria-expanded", "false");
         navToggle.setAttribute("aria-label", "Open navigation");
-
     }
-
 
     if (navToggle && navMenu) {
 
@@ -43,13 +39,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
         });
 
-
         navLinks.forEach(function (link) {
 
             link.addEventListener("click", closeNavigation);
 
         });
-
 
         document.addEventListener("click", function (event) {
 
@@ -71,7 +65,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const sections = document.querySelectorAll("main section[id]");
 
-
     function updateActiveNavigation() {
 
         let currentSection = "";
@@ -90,7 +83,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
         });
 
-
         navLinks.forEach(function (link) {
 
             link.classList.remove("active");
@@ -105,7 +97,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
-
     window.addEventListener("scroll", updateActiveNavigation);
     window.addEventListener("resize", updateActiveNavigation);
 
@@ -119,22 +110,19 @@ document.addEventListener("DOMContentLoaded", function () {
     const yearElement = document.getElementById("current-year");
 
     if (yearElement) {
-
         yearElement.textContent = new Date().getFullYear();
-
     }
 
 
     /* =====================================================
        04. PROJECT DETAILS
-       Each project expands independently.
-       No other project is opened or closed.
+       Native HTML details elements handle opening.
+       Each project remains independent.
     ===================================================== */
 
     const projectDetails = document.querySelectorAll(
         ".project-card .project-details"
     );
-
 
     projectDetails.forEach(function (detail) {
 
@@ -149,7 +137,6 @@ document.addEventListener("DOMContentLoaded", function () {
             detail.open ? "true" : "false"
         );
 
-
         detail.addEventListener("toggle", function () {
 
             summary.setAttribute(
@@ -160,6 +147,5 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
     });
-
 
 });
