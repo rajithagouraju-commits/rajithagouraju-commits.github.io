@@ -1,3 +1,4 @@
+
 /* =====================================================
    DR. RAJITHA GOURAJU
    PREMIUM EDITORIAL PORTFOLIO
@@ -561,24 +562,34 @@ h4 {
 }
 
 
-/* PROJECT DETAILS */
+/* 11. PROJECT DETAILS — CORRECTED ALIGNMENT */
 
 .project-details {
+    display: block;
+    width: 100%;
+    min-width: 0;
     margin-top: auto;
     border-top: 1px solid var(--border);
 }
 
 .project-details summary {
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 24px;
     align-items: center;
-    gap: 15px;
-    padding: 16px 0 0;
+    column-gap: 10px;
+    width: 100%;
+    min-height: 42px;
+    padding: 12px 0 0;
+
     color: var(--navy);
+    font-family: var(--sans);
     font-size: 0.75rem;
     font-weight: 700;
+    line-height: 1.4;
+
     cursor: pointer;
     list-style: none;
+    white-space: normal;
 }
 
 .project-details summary::-webkit-details-marker {
@@ -589,14 +600,39 @@ h4 {
     content: "";
 }
 
-.details-icon {
-    display: inline-flex;
+.project-details summary > span:first-child {
+    display: block;
+    min-width: 0;
+    width: 100%;
+
+    color: var(--navy);
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.4;
+
+    text-align: left;
+    writing-mode: horizontal-tb;
+    text-orientation: mixed;
+    transform: none;
+    white-space: normal;
+    overflow-wrap: normal;
+}
+
+.project-details summary > span:last-child {
+    display: flex;
     align-items: center;
     justify-content: center;
-    width: 23px;
-    height: 23px;
+
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+
     color: var(--sage-dark);
+    font-family: var(--sans);
     font-size: 1.1rem;
+    line-height: 1;
+
     transition: transform 0.2s ease;
 }
 
@@ -605,6 +641,9 @@ h4 {
 }
 
 .details-content {
+    display: block;
+    width: 100%;
+    min-width: 0;
     padding: 20px 0 3px;
     animation: reveal 0.25s ease;
 }
@@ -652,7 +691,7 @@ h4 {
 }
 
 
-/* 11. RESEARCH */
+/* 12. RESEARCH */
 
 .research-card {
     display: grid;
@@ -701,7 +740,7 @@ h4 {
 }
 
 
-/* 12. CAPABILITIES */
+/* 13. CAPABILITIES */
 
 .capabilities-grid {
     display: grid;
@@ -738,7 +777,7 @@ h4 {
 }
 
 
-/* 13. EDUCATION */
+/* 14. EDUCATION */
 
 .education-list {
     display: flex;
@@ -779,7 +818,7 @@ h4 {
 }
 
 
-/* 14. CONTACT */
+/* 15. CONTACT */
 
 .contact-section {
     background: var(--navy);
@@ -837,7 +876,7 @@ h4 {
 }
 
 
-/* 15. FOOTER */
+/* 16. FOOTER */
 
 .site-footer {
     background: #102237;
@@ -858,7 +897,7 @@ h4 {
 }
 
 
-/* 16. RESPONSIVE — TABLET */
+/* 17. TABLET */
 
 @media (max-width: 1000px) {
 
@@ -899,7 +938,7 @@ h4 {
 }
 
 
-/* 17. RESPONSIVE — MOBILE */
+/* 18. MOBILE */
 
 @media (max-width: 700px) {
 
@@ -1032,6 +1071,11 @@ h4 {
         font-size: 1.25rem;
     }
 
+    .project-details summary {
+        grid-template-columns: minmax(0, 1fr) 24px;
+        font-size: 0.75rem;
+    }
+
     .research-card {
         grid-template-columns: 1fr;
         gap: 20px;
@@ -1068,7 +1112,7 @@ h4 {
 }
 
 
-/* 18. SMALL MOBILE */
+/* 19. SMALL MOBILE */
 
 @media (max-width: 380px) {
 
